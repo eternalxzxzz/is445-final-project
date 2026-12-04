@@ -1,0 +1,28 @@
+# China vs. the United States: A Tale of Two Carbon Emitters
+
+Final Project for IS 445. The project uses the Our World in Data CO₂ and Greenhouse Gas Emissions dataset to compare China and the United States across total annual emissions and emissions per person.
+
+## Contents
+
+- `part1_data_exploration.ipynb` — individual data exploration notebook.
+- `part2_linked_dashboard.ipynb` — interactive Dashboard Notebook with linked Driver and Driven plots.
+- `app.py` — Streamlit public visualization.
+- `requirements.txt` — Python dependencies.
+- `DATA_SOURCES.md` — data, license, limitations, and reproducibility notes.
+
+## Run locally
+
+```bash
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
+
+This is an individual project by **Zixiao Xie**. Both notebooks load the data directly from the public OWID URLs, so they can be rerun without a local data file.
+
+## Project question
+
+How do China and the United States differ when we look at annual territorial emissions, emissions per person, and the historical context behind those measures?
+
+## Reproducibility note
+
+OWID updates the underlying Global Carbon Budget data. The notebooks print the retrieval date and the latest year available so the results are transparent when the data changes.
