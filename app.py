@@ -7,6 +7,8 @@ import streamlit as st
 
 TOTAL_URL = "https://ourworldindata.org/grapher/annual-co2-emissions-per-country.csv?v=1&csvType=full&useColumnShortNames=false"
 PC_URL = "https://ourworldindata.org/grapher/co2.csv?v=1&csvType=full&useColumnShortNames=true"
+POPULATION_URL = "https://ourworldindata.org/grapher/population.csv?v=1&csvType=full&useColumnShortNames=true"
+GDP_URL = "https://ourworldindata.org/grapher/gdp-per-capita-worldbank.csv?v=1&csvType=full&useColumnShortNames=true"
 COUNTRIES = ["China", "United States"]
 
 st.set_page_config(page_title="Two Carbon Emitters", page_icon="🌍", layout="wide")
@@ -21,11 +23,25 @@ def load_data():
     pc = pc[["Entity", "Code", "Year", "per_capita"]]
     return total.merge(pc, on=["Entity", "Code", "Year"], how="left").query("Entity in @COUNTRIES").dropna()
 
+@st.cache_data(show_spinner="Loading contextual datasets…")
+def load_context():
+    headers = {"User-Agent": "IS445-final-project/1.0"}
+    population = pd.read_csv(POPULATION_URL, storage_options=headers).rename(
+        columns={"entity": "Entity", "code": "Code", "year": "Year", "population_historical": "population"}
+    )[["Entity", "Code", "Year", "population"]]
+    gdp = pd.read_csv(GDP_URL, storage_options=headers).rename(
+        columns={"entity": "Entity", "code": "Code", "year": "Year", "ny_gdp_pcap_pp_kd": "gdp_per_capita"}
+    )[["Entity", "Code", "Year", "gdp_per_capita"]]
+    population = population.query("Entity in @COUNTRIES").dropna()
+    gdp = gdp.query("Entity in @COUNTRIES").dropna()
+    return population, gdp
+
 df = load_data()
+population_df, gdp_df = load_context()
 years = sorted(df.Year.unique())
 latest = int(max(years))
-st.title("China and the United States: two carbon stories")
-st.caption("A public data story built from Our World in Data's territorial CO₂ emissions data.")
+st.title("China and the United States: Two Carbon Stories")
+st.caption("By Zixiao Xie · A public data story built from Our World in Data's territorial CO₂ emissions data.")
 
 st.markdown("### The headline")
 latest_df = df[df.Year == latest].set_index("Entity")
@@ -49,6 +65,19 @@ with tab_story:
     ).properties(title="Per-person emissions do not mirror national totals", height=360).interactive()
     st.altair_chart(story_pc, use_container_width=True)
     st.markdown("The chart supports a careful conclusion: totals describe the scale of national emissions, while per-capita values describe an average associated with each resident. Neither measure alone is a complete account of responsibility or climate impact.")
+    st.markdown("Population is an important piece of context: a country with more residents can have a larger national total even when its average per-person value is closer to another country's. Economic development is another piece of context. GDP per person helps readers see that emissions patterns reflect changing production and living standards, not just geography.")
+    st.subheader("Two contextual views")
+    pop_chart = alt.Chart(population_df).mark_line(point=True).encode(
+        x=alt.X("Year:Q", title="Year"), y=alt.Y("population:Q", title="Population"),
+        color=alt.Color("Entity:N", title="Country"), tooltip=["Entity", "Year", alt.Tooltip("population:Q", format=",.0f")]
+    ).properties(title="Context 1: population changes the meaning of a national total", height=300).interactive()
+    st.altair_chart(pop_chart, use_container_width=True)
+    gdp_chart = alt.Chart(gdp_df).mark_line(point=True).encode(
+        x=alt.X("Year:Q", title="Year"), y=alt.Y("gdp_per_capita:Q", title="GDP per person (2015 international-$)"),
+        color=alt.Color("Entity:N", title="Country"), tooltip=["Entity", "Year", alt.Tooltip("gdp_per_capita:Q", format=",.0f")]
+    ).properties(title="Context 2: economic development provides additional context", height=300).interactive()
+    st.altair_chart(gdp_chart, use_container_width=True)
+    st.markdown("These contextual charts do not prove that population or GDP causes every emissions change. They help frame the comparison: national totals, per-person averages, population size, and economic output measure different dimensions of the same historical story. The dataset also measures territorial emissions, so imported goods and within-country inequality are not captured.")
 
 with tab_explore:
     st.subheader("Explore the two measures")
@@ -75,4 +104,5 @@ with tab_about:
     st.markdown("**Group member:** Zixiao Xie.  \n**Dataset:** Our World in Data — CO₂ and Greenhouse Gas Emissions.  \n**License:** CC BY 4.0, with attribution.  \n**Retrieved:** " + str(date.today()) + ".")
     st.markdown("### Accessibility and caveats")
     st.markdown("Charts use text labels, legends, tooltips, and controls in addition to color. The written story states the main conclusion before the interactive chart. Keyboard-accessible Streamlit controls are provided for measure and year selection. Values are territorial estimates and may be revised by the source.")
-    st.markdown("[Open the OWID source page](https://ourworldindata.org/grapher/co2) · [Read the project data notes](DATA_SOURCES.md)")
+    st.markdown("[Open the main OWID source page](https://ourworldindata.org/grapher/co2)  \n[Open the population source](https://ourworldindata.org/grapher/population)  \n[Open the GDP source](https://ourworldindata.org/grapher/gdp-per-capita-worldbank)  \n[Read the project data notes](DATA_SOURCES.md)")
+    st.markdown("[View the Part 1 analysis notebook on GitHub](https://github.com/eternalxzxzz/is445-final-project/blob/main/part1_data_exploration.ipynb)  \n[View the Part 2 dashboard notebook on GitHub](https://github.com/eternalxzxzz/is445-final-project/blob/main/part2_linked_dashboard.ipynb)")

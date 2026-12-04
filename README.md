@@ -1,3 +1,14 @@
+---
+title: China vs. the United States — Two Carbon Stories
+emoji: 🌍
+colorFrom: blue
+colorTo: green
+sdk: streamlit
+sdk_version: 1.68.0
+app_file: app.py
+pinned: false
+---
+
 # China vs. the United States: A Tale of Two Carbon Emitters
 
 Final Project for IS 445. The project uses the Our World in Data CO₂ and Greenhouse Gas Emissions dataset to compare China and the United States across total annual emissions and emissions per person.
@@ -18,6 +29,8 @@ streamlit run app.py
 ```
 
 This is an individual project by **Zixiao Xie**. Both notebooks load the data directly from the public OWID URLs, so they can be rerun without a local data file.
+
+The public story includes two contextual visualizations: population and GDP per capita. Their sources and limitations are documented in `DATA_SOURCES.md`.
 
 ## Project question
 
