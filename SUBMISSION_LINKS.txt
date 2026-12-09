@@ -16,6 +16,6 @@ Part 2 linked-dashboard notebook:
 https://github.com/eternalxzxzz/is445-final-project/blob/main/part2_linked_dashboard.ipynb
 
 Presentation video:
-[PASTE YOUR RECORDED VIDEO SHARE LINK HERE]
+https://drive.google.com/file/d/1xsbnX4a8Eq_43I-uJ87U2caY5OQy7ROM/view?usp=sharing
 
-Note: the video link must be replaced after recording and checked in an incognito/private browser window before submission.
+Please confirm that the Google Drive sharing setting allows anyone with the link to view the video before submitting.
