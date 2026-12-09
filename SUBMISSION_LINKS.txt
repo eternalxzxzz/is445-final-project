@@ -1,0 +1,21 @@
+Final Project – Group Submission
+
+Student / group member: Zixiao Xie
+Group size: 1
+
+Public app (Hugging Face Streamlit Space):
+https://huggingface.co/spaces/eternalxzx/is445-final-project
+
+Live app:
+https://is445-final-project-dtdoyklhsyavlsckk7eema.streamlit.app/
+
+GitHub repository:
+https://github.com/eternalxzxzz/is445-final-project
+
+Part 2 linked-dashboard notebook:
+https://github.com/eternalxzxzz/is445-final-project/blob/main/part2_linked_dashboard.ipynb
+
+Presentation video:
+[PASTE YOUR RECORDED VIDEO SHARE LINK HERE]
+
+Note: the video link must be replaced after recording and checked in an incognito/private browser window before submission.
