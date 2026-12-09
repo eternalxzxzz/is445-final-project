@@ -19,9 +19,8 @@ Assignment: **Final Project – Group Submission**
 
 1. Open the deployed app once and confirm that all four tabs load.
 2. Open the notebooks from the first cell and run them from top to bottom.
-3. Replace the video placeholder in `SUBMISSION_LINKS.txt` with the actual share link after recording.
+3. Check that the video link in `SUBMISSION_LINKS.txt` opens for anyone with the link.
 4. Submit this ZIP in **Final Project – Group Submission**.
 5. Submit the required written feedback separately in **Final Project – Individual Feedback Entry**.
 
 The app is intended to be submitted as a Hugging Face Streamlit Space link in the written materials. The ZIP is included because the Canvas announcement specifies a file upload for the group submission.
-
